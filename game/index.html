@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="overlay"></div>
+    <div id="toast"></div>
+  </div>
+  <aside id="side">
+    <section class="panel" id="hud">
+      <h1>STARFALL SURVEY</h1>
+      <div class="row"><span class="label">FUEL</span>
+        <div class="bar"><div id="fuel-bar"></div></div>
+        <span class="num" id="fuel-num">100</span></div>
+      <div class="row"><span class="label">CREDITS</span><span class="num" id="credits-num">0</span></div>
+      <div class="row"><span class="label">SAMPLES</span><span class="num" id="samples-num">0</span></div>
+      <div class="row"><span class="label">ARTIFACTS</span><span class="num" id="artifacts-num">0 / 3</span></div>
+      <div class="row"><span class="label">MISSION CLOCK</span><span class="num" id="clock-num">08:00</span></div>
+      <div class="row"><span class="label">TARGET</span><span class="num" id="target-num">—</span></div>
+      <div class="row"><span class="label">VELOCITY</span><span class="num" id="velocity-num">0</span></div>
+    </section>
+    <section class="panel" id="map-panel">
+      <h2>CHART — VERIDIA BELT</h2>
+      <canvas id="minimap" width="296" height="186"></canvas>
+      <div class="legend"><span class="dot unscanned"></span>unscanned
+        <span class="dot scanned"></span>surveyed
+        <span class="dot gate"></span>Halcyon Gate</div>
+    </section>
+    <section class="panel" id="log-panel">
+      <h2>SURVEY LOG</h2>
+      <ol id="log"></ol>
+    </section>
+    <section class="panel" id="help">
+      <h2>FLIGHT MANUAL</h2>
+      <p><b>W / ↑</b> thrust &nbsp; <b>A D / ← →</b> turn &nbsp; <b>E</b> scan</p>
+      <p><b>Click</b> a world to fly there &nbsp; <b>Click</b> empty space to set a course</p>
+      <p>Dock at Halcyon Gate to refuel and sell samples. Find all
+         <b>3 artifacts</b> and return to the Gate before the clock runs out.</p>
+      <p><b>P</b> pause &nbsp; <b>M</b> sound &nbsp; <b>R</b> restart</p>
+    </section>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

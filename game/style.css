@@ -1,0 +1,85 @@
+:root {
+  --ink: #cfe3e8;
+  --dim: #7fa3ad;
+  --amber: #ffb454;
+  --cyan: #5fd4e6;
+  --green: #8fe388;
+  --red: #ff6b6b;
+  --panel: #0b1620;
+  --line: #1e3442;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #04060c;
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+#app { display: flex; height: 100vh; width: 100vw; }
+#stage { position: relative; flex: 1 1 auto; min-width: 0; background: #04060c; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; text-align: center;
+}
+#overlay .card {
+  pointer-events: auto;
+  background: rgba(4, 12, 20, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 36px;
+  max-width: 560px;
+  box-shadow: 0 0 60px rgba(95, 212, 230, 0.12);
+}
+#overlay h1 { font-size: 40px; letter-spacing: 6px; color: var(--amber); margin-bottom: 6px; }
+#overlay h2 { font-size: 13px; letter-spacing: 4px; color: var(--cyan); margin-bottom: 14px; }
+#overlay p { color: var(--ink); font-size: 15px; line-height: 1.55; margin-bottom: 10px; }
+#overlay .big { font-size: 22px; color: var(--green); font-weight: 700; }
+#overlay .warn { color: var(--red); }
+#overlay button {
+  margin-top: 12px; padding: 10px 26px; font-size: 15px; letter-spacing: 2px;
+  background: var(--amber); color: #1a1206; border: 0; border-radius: 6px; cursor: pointer;
+  font-weight: 700;
+}
+#overlay button:hover { filter: brightness(1.12); }
+#overlay .stats { display: flex; gap: 26px; justify-content: center; margin: 12px 0 4px; }
+#overlay .stats div b { display: block; font-size: 24px; color: var(--cyan); }
+#overlay .stats div span { font-size: 11px; letter-spacing: 2px; color: var(--dim); }
+#toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(11, 22, 32, 0.92); border: 1px solid var(--cyan); color: var(--cyan);
+  padding: 8px 18px; border-radius: 20px; font-size: 14px; letter-spacing: 1px;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+
+#side {
+  flex: 0 0 320px; display: flex; flex-direction: column; gap: 10px;
+  padding: 10px; background: #060b12; border-left: 1px solid var(--line);
+  overflow-y: auto;
+}
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.panel h1 { font-size: 19px; letter-spacing: 3px; color: var(--amber); margin-bottom: 10px; }
+.panel h2 { font-size: 11px; letter-spacing: 3px; color: var(--cyan); margin-bottom: 8px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 14px; }
+.row .label { flex: 0 0 118px; color: var(--dim); font-size: 11px; letter-spacing: 2px; }
+.row .num { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 10px; background: #12222e; border-radius: 5px; overflow: hidden; }
+#fuel-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #ff9a3d, #ffd23d); transition: width 0.2s; }
+#fuel-bar.low { background: linear-gradient(90deg, #ff5252, #ff9a3d); }
+#minimap { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; background: #04070d; }
+.legend { font-size: 11px; color: var(--dim); margin-top: 6px; display: flex; gap: 5px; align-items: center; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 6px; }
+.dot.unscanned { background: #ffb454; }
+.dot.scanned { background: #8fe388; }
+.dot.gate { background: #5fd4e6; border-radius: 2px; }
+#log { list-style: none; max-height: 190px; overflow-y: auto; font-size: 13px; line-height: 1.45; }
+#log li { padding: 5px 0; border-bottom: 1px dashed #16303e; color: var(--ink); }
+#log li b { color: var(--cyan); }
+#log li.artifact { color: var(--amber); }
+#log li.good { color: var(--green); }
+#log li.warn { color: var(--red); }
+#log li .t { color: var(--dim); font-size: 11px; margin-right: 6px; }
+#help p { font-size: 12.5px; line-height: 1.5; color: var(--dim); margin-bottom: 6px; }
+#help b { color: var(--ink); }
